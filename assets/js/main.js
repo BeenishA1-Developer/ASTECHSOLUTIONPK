@@ -22,7 +22,7 @@ H('#caps',[["⌘","Custom-built"],["◈","Client collaboration"],["✦","Practic
 H('#mvv',[["◎","Our Mission","Help businesses solve real challenges through useful, dependable, and thoughtfully engineered digital solutions."],["◉","Our Vision","Build a future where businesses of different sizes can use modern technology to operate smarter, connect better, and grow sustainably."],["◆","Our Values","Innovation, Excellence, Integrity, Collaboration, Customer Focus, and Continuous Growth."]].map(a=>card(...a)).join(''));
 /* STATS moved to js/data.js */
 H('#stats',STATS.map(s=>`<div class="card stat"><b data-count="${s[1]}" data-suffix="${s[2]||''}">0${s[2]||''}</b>${s[0]}</div>`).join(''));
-H('#svc',[["▭","Web Development","Fast, secure websites built around your goals."],["▯","Mobile App Development","Smooth apps for iOS and Android."],["✦","AI & Automation","Smart workflows that save time."],["◈","Game Development","Engaging interactive experiences."],["▤","UI/UX Design","Clear, elegant interfaces people enjoy."],["◍","E-Commerce Solutions","Online stores that convert and scale."],["◉","Digital Marketing","Reach and grow the right audience."],["⌕","SEO","Be found by customers who search."],["⌘","Custom Software","Tailored systems for your operations."]].map(a=>card(...a)).join(''));
+/* Service cards are rendered by services-bento.js */
 const proc=[["Discover","Understand goals"],["Plan","Scope and roadmap"],["Design","UI and experience"],["Develop","Engineer solid code"],["Test","Quality and performance"],["Launch & Support","Go live, stay close"]];
 H('#proc',proc.map((p,i)=>`<div class="st"><i>0${i+1}</i><div><h3>${p[0]}</h3><p class="mut">${p[1]}</p></div></div>`).join(''));
 H('#why',[
@@ -100,7 +100,7 @@ contact:['Contact AS Tech Solution PK | Start a Project','Contact AS Tech Soluti
 };
 function route(){const pages=['home','about','services','careers','blog','contact'];const requested=new URLSearchParams(location.search).get('page');const h=(location.hash||'').slice(1);const v=pages.includes(h)?h:pages.includes(requested)?requested:'home';
 document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));
-document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v==v));
+document.querySelectorAll('#nv > a, #nv .nav-drop-link').forEach(a=>a.classList.toggle('on',a.dataset.v==v));
 const [title,description]=PAGE_META[v],canonical=new URL(location.pathname,location.origin);if(v!=='home')canonical.searchParams.set('page',v);
 document.title=title;$('#page-description').content=description;$('#og-title').content=title;$('#og-description').content=description;$('#og-url').content=canonical.href;$('#page-canonical').href=canonical.href;
 scrollTo(0,0);observe();dispatchEvent(new Event("resize"))}
@@ -132,7 +132,7 @@ $('#cb').onclick=()=>tg(!$('#chat').classList.contains('on'));$('#cx').onclick=(
 addEventListener('keydown',e=>{if(e.key==='Escape')tg(false)});
 
 /* ===== v2 additions ===== */
-H('#svc2',$('#svc').innerHTML);H('#why2',$('#why').innerHTML);H('#proc2',$('#proc').innerHTML);
+H('#why2',$('#why').innerHTML);H('#proc2',$('#proc').innerHTML);
 document.querySelectorAll('#tech .tech,#tech2 .tech').forEach((c,i)=>{
   const heading=c.querySelector('b'),tags=document.createElement('div');
   tags.className='tech-tags';tags.id='tech-tags-'+i;
@@ -240,14 +240,14 @@ if(CONTACT_ENDPOINT){try{const r=await fetch(CONTACT_ENDPOINT,{method:'POST',hea
 if(/^\d{8,15}$/.test(WA_NUMBER)){open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(`Hello AS Tech Solution PK, I'm ${n} (${em}). Phone / WhatsApp: ${phone||'Not provided'}. Service: ${sv}. Budget: ${budget}. Project details: ${g}`),'_blank','noopener');m.textContent='Your enquiry is ready in WhatsApp. Send the message there to contact our team.';m.style.color='#1e8e4e';return}
 m.textContent='Form is not connected yet. Set CONTACT_ENDPOINT or WA_NUMBER.';m.style.color='#b9770e'};
 /* 3D: particle network, tilt, parallax */
-(()=>{const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,c=$('#net'),x=c.getContext('2d');let w,h,P=[],mx=0,my=0;
-function rs(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;P=Array.from({length:Math.min(70,w/16|0)},()=>({x:Math.random()*w,y:Math.random()*h,z:Math.random()*.8+.2,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
-function f(){if(c.offsetParent){x.clearRect(0,0,w,h);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;p.dx=p.x+mx*60*p.z;p.dy=p.y+my*60*p.z;x.beginPath();x.arc(p.dx,p.dy,2*p.z,0,7);x.fillStyle='rgba(150,181,248,'+p.z+')';x.fill()});
+(()=>{const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,c=$('#net'),x=c&&c.getContext('2d');let w,h,P=[],mx=0,my=0;
+function rs(){if(!c)return;w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;P=Array.from({length:Math.min(70,w/16|0)},()=>({x:Math.random()*w,y:Math.random()*h,z:Math.random()*.8+.2,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
+function f(){if(c&&c.offsetParent){x.clearRect(0,0,w,h);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;p.dx=p.x+mx*60*p.z;p.dy=p.y+my*60*p.z;x.beginPath();x.arc(p.dx,p.dy,2*p.z,0,7);x.fillStyle='rgba(150,181,248,'+p.z+')';x.fill()});
 for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=Math.hypot(a.dx-b.dx,a.dy-b.dy);if(d<130){x.strokeStyle='rgba(73,126,243,'+(1-d/130)*.4+')';x.beginPath();x.moveTo(a.dx,a.dy);x.lineTo(b.dx,b.dy);x.stroke()}}}
-if(!rm)requestAnimationFrame(f)}
-rs();addEventListener('resize',rs);f();
+if(!rm&&c)requestAnimationFrame(f)}
+if(c){rs();addEventListener('resize',rs);f();
+if(!rm)addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5})}
 if(rm)return;
-addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 document.addEventListener('mousemove',e=>{const k=e.target.closest&&e.target.closest('.card');if(!k)return;const r=k.getBoundingClientRect();k.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*12+'deg');k.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*12+'deg')});
 document.addEventListener('mouseout',e=>{const k=e.target.closest&&e.target.closest('.card');if(k){k.style.setProperty('--rx','0deg');k.style.setProperty('--ry','0deg')}})})();
 
@@ -274,7 +274,7 @@ H('#nxt',["You send details","We review","We reply on WhatsApp","Plan & quote"].
 const cw=innerWidth<600?130:200,cz=Math.round(cw/2/Math.tan(Math.PI/SV.length))+30;$('#car').style.setProperty('--w',cw+'px');
 H('#car',SV.map((x,i)=>`<div style="transform:rotateY(${i*360/SV.length}deg) translateZ(${cz}px)">${x}</div>`).join(''));
 /* floating orbs on inner heroes */
-document.querySelectorAll('.hero').forEach(h=>{if(!h.querySelector('.stage,#net'))h.insertAdjacentHTML('beforeend','<i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>')});
+document.querySelectorAll('.hero').forEach(h=>{if(!h.querySelector('.stage,#net')&&!h.classList.contains('home-hero'))h.insertAdjacentHTML('beforeend','<i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>')});
 /* ===== v4: footer + luxury 3D ===== */
 H('#fsv',SV.map(x=>`<li><a href="index.html?page=services">${x}</a></li>`).join(''));
 const addSocialLinks=(container,profiles,owner)=>Object.entries(profiles).forEach(([name,url])=>{
@@ -294,13 +294,21 @@ document.addEventListener('mousemove',e=>{const k=e.target.closest&&e.target.clo
 document.querySelectorAll('section:not(.hero)').forEach((x,i)=>{if(i%2==0)x.insertAdjacentHTML('afterbegin','<div class="mc'+(i%4?' l':'')+'" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>')});
 
 /* ===== v5: responsive + extra 3D ===== */
-const mbn=$('#mb'),nv=$('#nv'),cl=()=>{nv.classList.remove('on');mbn.setAttribute('aria-expanded',false);mbn.textContent='☰'};
-mbn.onclick=()=>{const o=nv.classList.toggle('on');mbn.setAttribute('aria-expanded',o);mbn.textContent=o?'✕':'☰'};
-nv.querySelectorAll('a').forEach(a=>a.addEventListener('click',cl));addEventListener('hashchange',cl);addEventListener('keydown',e=>{if(e.key==='Escape')cl()});
+const mbn=$('#mb'),nv=$('#nv'),drop=$('#navDrop'),dropBtn=$('#navDropBtn'),dropMenu=$('#svcDrop');
+const closeDrop=()=>{if(!drop)return;drop.classList.remove('is-open');if(dropBtn)dropBtn.setAttribute('aria-expanded','false')};
+const cl=()=>{nv.classList.remove('on');mbn.setAttribute('aria-expanded',false);mbn.textContent='☰';closeDrop()};
+mbn.onclick=()=>{const o=nv.classList.toggle('on');mbn.setAttribute('aria-expanded',o);mbn.textContent=o?'✕':'☰';if(!o)closeDrop()};
+if(dropMenu){
+  const icons={'Web Development':'▭','Mobile Apps':'▯','AI & Automation':'✦','Game Development':'◈','UI/UX Design':'▤','E-Commerce':'◍','Digital Marketing':'◉','SEO':'⌕','Custom Software':'⌘'};
+  dropMenu.innerHTML=SV.map(name=>`<a role="menuitem" href="index.html?page=services"><i>${icons[name]||'◆'}</i><span>${name}</span></a>`).join('')+'<a class="nav-drop-all" role="menuitem" href="index.html?page=services">View all services <span aria-hidden="true">→</span></a>';
+}
+if(dropBtn)dropBtn.onclick=e=>{e.preventDefault();e.stopPropagation();const o=drop.classList.toggle('is-open');dropBtn.setAttribute('aria-expanded',o)};
+nv.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{if(innerWidth<=900&&a.classList.contains('nav-drop-link')&&drop&&!drop.classList.contains('is-open')){e.preventDefault();drop.classList.add('is-open');if(dropBtn)dropBtn.setAttribute('aria-expanded','true');return}cl()}));
+addEventListener('hashchange',cl);addEventListener('keydown',e=>{if(e.key==='Escape')cl()});
+document.addEventListener('click',e=>{if(drop&&!drop.contains(e.target))closeDrop()});
 const flipR=id=>{const el=$(id),a=[...el.children].map(c=>[c.querySelector('.ic').textContent,c.querySelector('h3').textContent,c.querySelector('p').textContent]);
 el.innerHTML=a.map(x=>`<div class="fl" tabindex="0"><div class="fi"><div class="fc"><div class="ic">${x[0]}</div><h3>${x[1]}</h3></div><div class="fc bk"><p class="mut">${x[2]}</p><a class="btn pri" href="#contact" style="padding:8px 20px;margin-top:14px">Get a Quote</a></div></div></div>`).join('');
 el.querySelectorAll('.fl').forEach(f=>f.onclick=e=>{if(!e.target.closest('a'))f.classList.toggle('on')})};
-flipR('#svc');flipR('#svc2');
 function car(){const n=SV.length,w=innerWidth<600?120:innerWidth<1000?160:200,z=Math.round(w/2/Math.tan(Math.PI/n))+24;$('#car').style.setProperty('--w',w+'px');
 H('#car',SV.map((x,i)=>`<div style="transform:rotateY(${i*360/n}deg) translateZ(${z}px)">${x}</div>`).join(''))}
 car();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(car,200)});
@@ -338,7 +346,7 @@ if(DEMOS.length>4){
   };
 }
 const SVD=[["▭","Web Development","Fast, secure, responsive websites tailored to your goals.",["Business & corporate sites","Landing pages & portals","Performance & SEO-ready builds"]],["▯","Mobile App Development","Smooth iOS and Android apps from idea to launch.",["Cross-platform apps","Native-feel interfaces","Store launch guidance"]],["✦","AI & Automation","Practical AI that saves time and effort.",["AI chatbots & assistants","Workflow automation","API integrations"]],["◈","Game Development","Engaging interactive and casual games.",["2D & 3D games","Mobile & web games","Rapid prototyping"]],["▤","UI/UX Design","Clear, elegant interfaces people enjoy using.",["Wireframes & prototypes","Design systems","User-flow thinking"]],["◍","E-Commerce Solutions","Online stores built to convert and scale.",["Store setup & customization","Payment integration","Product & order management"]],["◉","Digital Marketing","Reach and grow the right audience.",["Social media campaigns","Paid advertising","Analytics & reporting"]],["⌕","SEO","Be found by customers who are searching.",["Technical SEO","On-page optimization","Content strategy"]],["⌘","Custom Software","Tailored systems for your operations.",["Business tools & dashboards","Admin panels & CRMs","Scalable architecture"]]];
-H('#svd',SVD.map(x=>`<div class="card"><div class="ic">${x[0]}</div><h3>${x[1]}</h3><p class="mut">${x[2]}</p><ul style="list-style:none;padding:0;margin:14px 0 18px;font-size:.9rem">${x[3].map(f=>`<li style="margin:6px 0"><span style="color:var(--blue)">✓</span> ${f}</li>`).join('')}</ul><a class="btn pri" href="#contact" style="padding:8px 20px">Get a Quote</a></div>`).join(''));
+/* Detailed service cards are rendered by services-bento.js */
 H('#proc3',$('#proc').innerHTML);H('#why3',$('#why').innerHTML);H('#tech4',$('#tech').innerHTML);
 H('#tiers2',T.map((t,i)=>`<button type="button" class="card tier" data-i="${i}"><b>${t[0]}</b><h3 style="margin:8px 0">${t[2]}</h3><p class="mut">${t[1]}</p></button>`).join(''));
 document.querySelectorAll('#tiers2 .tier').forEach(b=>b.onclick=()=>{$('#b').selectedIndex=+b.dataset.i;location.hash='#contact'});
@@ -376,7 +384,7 @@ document.querySelectorAll('section:not(.hero)').forEach((s,i)=>{
  +'<div class="gy" style="--s:'+big+'px;'+(L?'left':'right')+':'+(3+(i*7%6))+'%;top:'+(10+(i*13%55))+'%" data-d="'+(18+(i%3)*10)+'"><i></i><i></i><i></i><i></i></div>'
  +'<div class="pl" style="'+(L?'right':'left')+':'+(4+(i*5%8))+'%;bottom:'+(8+(i*11%30))+'%" data-d="'+(-14-(i%3)*8)+'"></div>'
  +'<div class="pr" style="'+(L?'left':'right')+':'+(22+(i*9%20))+'%;bottom:'+(6+(i*7%20))+'%" data-d="12"><i></i><i></i><i></i><i></i></div></div>')});
-document.querySelectorAll('.hero').forEach(h=>{if(h.querySelector('.stage,#net'))return;
+document.querySelectorAll('.hero').forEach(h=>{if(h.querySelector('.stage,#net')||h.classList.contains('home-hero'))return;
  h.insertAdjacentHTML('beforeend','<div class="h3d" aria-hidden="true"><div class="ring"></div><div class="ring b"></div><div class="hcu"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>')});
 const fo=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'120px'});
 document.querySelectorAll('.fx3').forEach(f=>fo.observe(f));
@@ -970,4 +978,90 @@ document.querySelectorAll('.career-services-hero-visual').forEach(host=>{
     }
   },{threshold:.2});
   observer.observe(section);
+})();
+
+/* Home hero: video background + 3 autoplaying slides */
+(()=>{
+  const hero=document.getElementById('home-hero');
+  if(!hero)return;
+  const slides=[...hero.querySelectorAll('.home-hero-slide')];
+  const dots=[...hero.querySelectorAll('.home-hero-dots button')];
+  const prev=document.getElementById('homeHeroPrev');
+  const next=document.getElementById('homeHeroNext');
+  const progress=document.getElementById('homeHeroProgress');
+  const video=hero.querySelector('.home-hero-video');
+  const reduceMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const delay=6500;
+  let index=0,timer=0,started=0,raf=0,paused=false,touchX=0;
+
+  if(video){
+    video.muted=true;
+    video.playsInline=true;
+    if(reduceMotion){video.pause();video.removeAttribute('autoplay')}
+    else video.play().catch(()=>{});
+  }
+
+  const setProgress=value=>{if(progress)progress.style.width=Math.max(0,Math.min(100,value))+'%'};
+  const stopProgress=()=>{cancelAnimationFrame(raf);raf=0};
+  const tick=now=>{
+    if(paused||reduceMotion){raf=0;return}
+    setProgress(((now-started)/delay)*100);
+    if(now-started<delay)raf=requestAnimationFrame(tick);
+  };
+  const startProgress=()=>{
+    stopProgress();
+    started=performance.now();
+    setProgress(0);
+    if(!reduceMotion)raf=requestAnimationFrame(tick);
+  };
+  const go=nextIndex=>{
+    const target=(nextIndex+slides.length)%slides.length;
+    if(target===index)return;
+    slides[index].classList.remove('is-active');
+    slides[index].classList.add('is-leaving');
+    slides[index].setAttribute('aria-hidden','true');
+    const leaving=slides[index];
+    setTimeout(()=>leaving.classList.remove('is-leaving'),700);
+    index=target;
+    slides[index].classList.add('is-active');
+    slides[index].setAttribute('aria-hidden','false');
+    dots.forEach((dot,i)=>{
+      const on=i===index;
+      dot.classList.toggle('is-active',on);
+      dot.setAttribute('aria-selected',on?'true':'false');
+    });
+    startProgress();
+  };
+  const play=()=>{
+    clearTimeout(timer);
+    if(reduceMotion||paused)return;
+    timer=setTimeout(()=>{go(index+1);play()},delay);
+    startProgress();
+  };
+  const pause=()=>{paused=true;clearTimeout(timer);stopProgress()};
+  const resume=()=>{paused=false;play()};
+
+  prev&&prev.addEventListener('click',()=>{go(index-1);play()});
+  next&&next.addEventListener('click',()=>{go(index+1);play()});
+  dots.forEach(dot=>dot.addEventListener('click',()=>{go(+dot.dataset.slide);play()}));
+  hero.addEventListener('mouseenter',pause);
+  hero.addEventListener('mouseleave',resume);
+  hero.addEventListener('focusin',pause);
+  hero.addEventListener('focusout',e=>{if(!hero.contains(e.relatedTarget))resume()});
+  hero.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'){e.preventDefault();go(index-1);play()}
+    if(e.key==='ArrowRight'){e.preventDefault();go(index+1);play()}
+  });
+  hero.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});
+  hero.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-touchX;
+    if(Math.abs(dx)<40)return;
+    go(index+(dx<0?1:-1));
+    play();
+  },{passive:true});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){pause();if(video)video.pause()}
+    else{if(video&&!reduceMotion)video.play().catch(()=>{});resume()}
+  });
+  play();
 })();

@@ -4,7 +4,12 @@
 (() => {
   const root = document.documentElement;
   const btn = document.getElementById('thm');
-  const paint = () => { if (btn) btn.textContent = root.dataset.theme === 'dark' ? '☀️' : '🌙'; };
+  const paint = () => {
+    if (!btn) return;
+    const dark = root.dataset.theme === 'dark';
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    btn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  };
   paint();
   if (!btn) return;
   btn.addEventListener('click', () => {

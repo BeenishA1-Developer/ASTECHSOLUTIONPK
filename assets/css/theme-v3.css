@@ -1808,51 +1808,87 @@ html[data-theme="dark"] #nv .nav-drop-link.on{
   box-shadow:0 8px 18px rgba(0,0,0,.22);
 }
 .nav-caret{width:12px;height:12px;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+header{overflow:visible}
 .nav-drop{position:relative;display:flex;align-items:center}
 .nav-drop-btn{
   display:none;width:36px;height:36px;margin-left:-8px;border:0;background:transparent;cursor:pointer;
 }
 .nav-drop-menu{
-  position:absolute;top:calc(100% + 14px);left:50%;
-  width:min(340px,78vw);padding:10px;
-  display:grid;gap:4px;
-  border:1px solid rgba(214,224,240,.95);border-radius:22px;
-  background:rgba(255,255,255,.96);
-  box-shadow:0 22px 50px rgba(16,28,61,.14);
+  position:absolute;top:calc(100% + 12px);left:50%;
+  width:min(880px,calc(100vw - 32px));padding:14px;
+  display:grid;gap:10px;
+  border:1px solid rgba(214,224,240,.95);border-radius:24px;
+  background:rgba(255,255,255,.98);
+  box-shadow:0 24px 54px rgba(16,28,61,.16);
   opacity:0;visibility:hidden;pointer-events:none;
   transform:translateX(-50%) translateY(10px) scale(.98);
   transform-origin:top center;
   transition:opacity .24s ease,transform .28s cubic-bezier(.2,.8,.2,1),visibility .24s;
-  z-index:70;
+  z-index:80;
+}
+.nav-drop-menu::before{
+  content:"";position:absolute;left:0;right:0;top:-20px;height:20px;
+}
+.nav-drop-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
 }
 html[data-theme="dark"] .nav-drop-menu{
   background:rgba(12,24,52,.96);
   border-color:rgba(255,255,255,.1);
   box-shadow:0 22px 50px rgba(0,0,0,.38);
 }
-.nav-drop-menu a{
+#nv .nav-drop-menu a{
   display:flex;align-items:center;gap:12px;
-  padding:10px 12px;border-radius:14px;
+  padding:10px 12px;border-radius:16px;
   color:#31456d;font:500 .9rem Inter,sans-serif;
-  transition:background .2s ease,transform .2s ease,color .2s ease;
+  transition:background .2s ease,transform .2s ease,color .2s ease,box-shadow .2s ease,border-color .2s ease;
 }
-html[data-theme="dark"] .nav-drop-menu a{color:#d7e2f8}
-.nav-drop-menu a i{
-  width:34px;height:34px;border-radius:11px;
+.nav-drop-copy{display:grid;gap:2px;min-width:0}
+#nv .nav-drop-menu a b{font:600 .88rem/1.2 Inter,sans-serif;color:inherit}
+#nv .nav-drop-menu a small{color:#7b8bab;font:500 .72rem/1.3 Inter,sans-serif}
+html[data-theme="dark"] #nv .nav-drop-menu a{color:#d7e2f8}
+html[data-theme="dark"] #nv .nav-drop-menu a small{color:#93a4c7}
+.nav-drop-ico{
+  width:40px;height:40px;border-radius:13px;flex:0 0 auto;
   display:grid;place-items:center;
-  background:linear-gradient(180deg,#eef3ff,#e7edff);
-  color:#3b5bdb;font-style:normal;
+  background:linear-gradient(180deg,#f4f7ff,#e8efff);
+  color:#3157d6;
+  box-shadow:inset 0 0 0 1px rgba(73,126,243,.08);
 }
-html[data-theme="dark"] .nav-drop-menu a i{background:rgba(73,126,243,.16);color:#9db7ff}
-.nav-drop-menu a:hover{background:#f3f6ff;color:#1d4ed8;transform:translateX(3px)}
-html[data-theme="dark"] .nav-drop-menu a:hover{background:rgba(255,255,255,.06);color:#fff}
-.nav-drop-all{
-  justify-content:space-between;margin-top:4px;
+.nav-drop-ico svg{width:20px;height:20px;display:block}
+html[data-theme="dark"] .nav-drop-ico{background:rgba(73,126,243,.16);color:#9db7ff;box-shadow:inset 0 0 0 1px rgba(157,183,255,.12)}
+#nv .nav-drop-menu a:hover,
+#nv .nav-drop-menu a:focus-visible{
+  background:#f3f6ff;color:#1d4ed8;transform:translateY(-1px);
+  box-shadow:0 10px 20px rgba(37,99,235,.08);
+}
+html[data-theme="dark"] #nv .nav-drop-menu a:hover,
+html[data-theme="dark"] #nv .nav-drop-menu a:focus-visible{background:rgba(255,255,255,.06);color:#fff}
+#nv .nav-drop-all{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:42px;padding:0 16px;border-radius:14px;
   background:linear-gradient(90deg,#2563eb,#4f46e5)!important;
   color:#fff!important;font-weight:600!important;
 }
-.nav-drop-all:hover{transform:none!important;filter:brightness(1.05)}
+#nv .nav-drop-all:hover{transform:none!important;filter:brightness(1.05);box-shadow:none;color:#fff!important}
 @media(min-width:901px){
+  #nv{position:static}
+  .nav-drop{position:static}
+  .nav-drop-menu{
+    position:absolute;top:calc(100% - 8px);left:50%;right:auto;
+    width:min(880px,calc(100vw - 40px));
+    margin:0;padding:14px;
+  }
+  .nav-drop-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  #nv .nav-drop-menu a{
+    min-height:68px;padding:10px 12px;
+    border:1px solid rgba(214,224,240,.7);
+    background:rgba(246,249,255,.86);
+  }
+  html[data-theme="dark"] #nv .nav-drop-menu a{
+    background:rgba(255,255,255,.03);
+    border-color:rgba(255,255,255,.06);
+  }
   .nav-drop:hover .nav-drop-menu,
   .nav-drop:focus-within .nav-drop-menu,
   .nav-drop.is-open .nav-drop-menu{
@@ -1939,12 +1975,17 @@ html[data-theme="dark"] header .mb{background:rgba(255,255,255,.06);border-color
   }
   .nav-drop.is-open .nav-drop-btn::before{transform:rotate(225deg)}
   .nav-drop-menu{
-    position:static;grid-column:1/-1;width:auto;left:auto;
+    position:static;grid-column:1/-1;width:auto;left:auto;right:auto;
     margin-top:4px;padding:6px;
     opacity:1;visibility:visible;pointer-events:auto;
     transform:none;display:none;
     box-shadow:none;
   }
+  .nav-drop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #nv .nav-drop-menu a{min-height:0;padding:9px 10px;background:transparent;border-color:transparent}
+  #nv .nav-drop-menu a small{display:none}
+  .nav-drop-ico{width:34px;height:34px;border-radius:11px}
+  .nav-drop-ico svg{width:17px;height:17px}
   .nav-drop.is-open .nav-drop-menu{display:grid;animation:navDropIn .28s cubic-bezier(.2,.8,.2,1)}
   .nav-caret{display:none}
 }

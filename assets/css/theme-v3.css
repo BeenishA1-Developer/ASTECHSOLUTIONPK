@@ -1559,16 +1559,21 @@ html[data-theme="dark"] .career-services-hero-visual .scene-chip{
   align-items:center;
   position:absolute;inset:0;
   opacity:0;visibility:hidden;pointer-events:none;
-  transform:translateX(36px);
-  transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1),visibility .7s;
+  transform:translateX(28px);
+  transition:opacity .55s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1),visibility .55s;
+  z-index:0;
 }
 #v-home .home-hero-slide.is-active{
   position:relative;
   opacity:1;visibility:visible;pointer-events:auto;
   transform:none;
+  z-index:2;
 }
 #v-home .home-hero-slide.is-leaving{
-  transform:translateX(-28px);
+  opacity:0;
+  visibility:hidden;
+  transform:translateX(-22px);
+  z-index:1;
 }
 #v-home .home-hero .hero-copy{max-width:640px}
 #v-home .home-hero .eyebrow,
@@ -1665,7 +1670,8 @@ html[data-theme="light"] #v-home .home-hero .btn.ghost:hover{
   animation:heroSlideArt .85s cubic-bezier(.2,.8,.2,1) both;
 }
 #v-home .home-hero-arrow{
-  position:absolute;top:50%;z-index:6;
+  position:absolute;top:50%;z-index:8;
+  pointer-events:auto;
   width:52px;height:52px;margin-top:-26px;
   display:grid;place-items:center;
   border:1px solid rgba(255,255,255,.22);

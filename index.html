@@ -17,7 +17,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css?v=hero5">
-<link rel="stylesheet" href="assets/css/theme-v3.css?v=hero5">
+<link rel="stylesheet" href="assets/css/theme-v3.css?v=hero6">
+<link rel="stylesheet" href="assets/css/about-hero.css?v=ah2">
+<link rel="stylesheet" href="assets/css/services-hero.css?v=sh1">
+<link rel="stylesheet" href="assets/css/contact-hero.css?v=ch1">
 <link rel="stylesheet" href="assets/css/services-bento.css?v=svc3">
 <link rel="stylesheet" href="assets/css/industries-dash.css?v=ind9">
 <link rel="stylesheet" href="assets/css/process-flow.css?v=proc1">
@@ -177,18 +180,37 @@
       </div>
     </div>
 
-    <div class="about-visual reveal" aria-hidden="true">
-      <div class="about-orbit orbit-one"></div>
-      <div class="about-orbit orbit-two"></div>
-      <div class="about-orbit orbit-three"></div>
-      <div class="about-glow"></div>
-
-      <div class="about-core"><span>AS</span><small>Digital Studio</small></div>
-
-      <div class="float-card card-one">Strategy</div>
-      <div class="float-card card-two">Growth</div>
-      <div class="float-card card-three">Design</div>
-      <div class="float-card card-four">Build</div>
+    <div class="about-visual about-hero-slider reveal" id="aboutHeroSlider" aria-roledescription="carousel" aria-label="AS Tech Solution PK office and team">
+      <div class="about-hero-frame">
+        <figure class="about-hero-slide is-active" data-slide="0">
+          <img src="assets/img/about/about-reception.jpg" alt="AS Tech Solution PK reception" width="484" height="510" decoding="async">
+        </figure>
+        <figure class="about-hero-slide" data-slide="1">
+          <img src="assets/img/about/about-office.png" alt="AS Tech Solution PK office" width="680" height="382" decoding="async">
+        </figure>
+        <figure class="about-hero-slide" data-slide="2">
+          <img src="assets/img/about/about-team.png" alt="AS Tech Solution PK team meeting" width="141" height="101" decoding="async">
+        </figure>
+        <figure class="about-hero-slide" data-slide="3">
+          <img src="assets/img/about/about-collab.png" alt="AS Tech Solution PK team collaboration" width="141" height="101" decoding="async">
+        </figure>
+        <div class="about-hero-shade" aria-hidden="true"></div>
+        <div class="about-hero-progress" aria-hidden="true"><i id="aboutHeroProgress"></i></div>
+      </div>
+      <div class="about-hero-controls">
+        <button class="about-hero-arrow" id="aboutHeroPrev" type="button" aria-label="Previous photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="about-hero-dots" id="aboutHeroDots" role="tablist" aria-label="Choose photo">
+          <button type="button" class="is-active" role="tab" aria-selected="true" aria-label="Photo 1" data-slide="0"></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="Photo 2" data-slide="1"></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="Photo 3" data-slide="2"></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="Photo 4" data-slide="3"></button>
+        </div>
+        <button class="about-hero-arrow" id="aboutHeroNext" type="button" aria-label="Next photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
     </div>
   </div>
 </section>
@@ -246,7 +268,38 @@
 
 <!-- ============ SERVICES ============ -->
 <div class="view" id="v-services">
-<section class="hero services-hero"><div class="wrap hgrid services-hero-layout"><div class="hero-copy"><p class="eyebrow">Our Services</p><h1>Digital services crafted<br>for ambitious businesses</h1><p class="lead">From the first idea to launch and growth, everything under one roof.</p><a class="btn pri" href="index.html?page=contact">Request a Quote</a></div><div class="stage hero-visual career-services-hero-visual" aria-hidden="true"><div class="career-orbit-fallback"><i class="career-orbit-core"></i><i class="career-orbit-ring career-orbit-ring-one"></i><i class="career-orbit-ring career-orbit-ring-two"></i></div><canvas id="services-gl"></canvas><div class="scene-chip scene-chip-one"><i></i>Digital expertise</div><div class="scene-chip scene-chip-two"><i></i>Web · Apps · AI</div></div></div></section>
+<section class="hero services-hero"><div class="wrap hgrid services-hero-layout"><div class="hero-copy"><p class="eyebrow">Our Services</p><h1>Digital services crafted<br>for ambitious businesses</h1><p class="lead">From the first idea to launch and growth, everything under one roof.</p><a class="btn pri" href="index.html?page=contact">Request a Quote</a></div><div class="services-hero-slider" id="servicesHeroSlider" aria-roledescription="carousel" aria-label="AS Tech Solution PK services">
+        <div class="services-hero-frame">
+          <figure class="services-hero-slide is-active" data-slide="0">
+            <img src="assets/img/services/services-web.jpg" alt="Web development workspace" width="1024" height="768" decoding="async">
+          </figure>
+          <figure class="services-hero-slide" data-slide="1">
+            <img src="assets/img/services/services-apps.jpg" alt="Mobile app design on phone and tablet" width="1024" height="768" decoding="async">
+          </figure>
+          <figure class="services-hero-slide" data-slide="2">
+            <img src="assets/img/services/services-ai.jpg" alt="AI and automation workspace" width="1024" height="768" decoding="async">
+          </figure>
+          <figure class="services-hero-slide" data-slide="3">
+            <img src="assets/img/services/services-commerce.jpg" alt="Ecommerce store design on a laptop" width="1024" height="768" decoding="async">
+          </figure>
+          <div class="services-hero-shade" aria-hidden="true"></div>
+          <div class="services-hero-progress" aria-hidden="true"><i id="servicesHeroProgress"></i></div>
+        </div>
+        <div class="services-hero-controls">
+          <button class="services-hero-arrow" id="servicesHeroPrev" type="button" aria-label="Previous service photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="services-hero-dots" id="servicesHeroDots" role="tablist" aria-label="Choose service photo">
+            <button type="button" class="is-active" role="tab" aria-selected="true" aria-label="Web development" data-slide="0"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="Mobile apps" data-slide="1"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="AI and automation" data-slide="2"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="Ecommerce" data-slide="3"></button>
+          </div>
+          <button class="services-hero-arrow" id="servicesHeroNext" type="button" aria-label="Next service photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div></div></section>
 <section class="svc-orbit-sec"><div class="wrap"><div class="svc-orbit" id="svd" data-detail="true"></div></div></section>
 <section style="background:var(--navy2)"><div class="wrap"><div class="sh"><p class="eyebrow">Our Expertise</p><h2>Every discipline, in every dimension</h2></div><div class="car rv" aria-hidden="true"><div class="carin" id="car2"></div></div></div></section>
 <section class="light"><div class="wrap"><div class="sh"><p class="eyebrow">Selected Projects</p><h2>Websites and apps we've built</h2><p class="mut">Explore our website and app projects.</p></div><div class="grid g4 rv" id="gal2"></div></div></section>
@@ -328,7 +381,38 @@
 </div>
 <!-- ============ CONTACT ============ -->
 <div class="view" id="v-contact">
-<section class="hero contact-hero"><div class="wrap hgrid contact-hero-layout"><div class="contact-hero-copy"><p class="eyebrow">Contact Our Team</p><h1>Have a project in mind?</h1><p class="lead">Tell us what you’re planning. We’ll help you explore the scope and find a practical next step.</p><div class="hero-actions"><a class="btn pri contact-scroll-link" href="#cf2">Tell us about it <span aria-hidden="true">→</span></a><a class="btn ghost" href="#" data-wa>Chat on WhatsApp</a></div><p class="contact-capabilities">Websites · Mobile apps · AI · Custom software</p></div><div class="stage hero-visual career-services-hero-visual" aria-hidden="true"><div class="career-orbit-fallback"><i class="career-orbit-core"></i><i class="career-orbit-ring career-orbit-ring-one"></i><i class="career-orbit-ring career-orbit-ring-two"></i></div><canvas id="contact-gl"></canvas><div class="scene-chip scene-chip-one"><i></i>Let’s build together</div><div class="scene-chip scene-chip-two"><i></i>Your next big idea</div></div></div></section>
+<section class="hero contact-hero"><div class="wrap hgrid contact-hero-layout"><div class="contact-hero-copy"><p class="eyebrow">Contact Our Team</p><h1>Have a project in mind?</h1><p class="lead">Tell us what you’re planning. We’ll help you explore the scope and find a practical next step.</p><div class="hero-actions"><a class="btn pri contact-scroll-link" href="#cf2">Tell us about it <span aria-hidden="true">→</span></a><a class="btn ghost" href="#" data-wa>Chat on WhatsApp</a></div><p class="contact-capabilities">Websites · Mobile apps · AI · Custom software</p></div><div class="contact-hero-slider" id="contactHeroSlider" aria-roledescription="carousel" aria-label="Talk with AS Tech Solution PK">
+        <div class="contact-hero-frame">
+          <figure class="contact-hero-slide is-active" data-slide="0">
+            <img src="assets/img/contact/contact-consult.jpg" alt="Client consultation at a studio table" width="1024" height="768" decoding="async">
+          </figure>
+          <figure class="contact-hero-slide" data-slide="1">
+            <img src="assets/img/contact/contact-kickoff.jpg" alt="Team reviewing a project wireframe with a client" width="1024" height="768" decoding="async">
+          </figure>
+          <figure class="contact-hero-slide" data-slide="2">
+            <img src="assets/img/contact/contact-message.jpg" alt="Sending a project message from phone and laptop" width="1024" height="768" decoding="async">
+          </figure>
+          <figure class="contact-hero-slide" data-slide="3">
+            <img src="assets/img/contact/contact-support.jpg" alt="Support specialist helping a client" width="1024" height="768" decoding="async">
+          </figure>
+          <div class="contact-hero-shade" aria-hidden="true"></div>
+          <div class="contact-hero-progress" aria-hidden="true"><i id="contactHeroProgress"></i></div>
+        </div>
+        <div class="contact-hero-controls">
+          <button class="contact-hero-arrow" id="contactHeroPrev" type="button" aria-label="Previous contact photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="contact-hero-dots" id="contactHeroDots" role="tablist" aria-label="Choose contact photo">
+            <button type="button" class="is-active" role="tab" aria-selected="true" aria-label="Consultation" data-slide="0"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="Project kickoff" data-slide="1"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="Project message" data-slide="2"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="Client support" data-slide="3"></button>
+          </div>
+          <button class="contact-hero-arrow" id="contactHeroNext" type="button" aria-label="Next contact photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div></div></section>
 <section class="light contact-main"><div class="wrap contact-grid">
 <aside class="contact-info rv"><p class="eyebrow">Get in touch</p><h2>Choose how you’d like to connect</h2><p class="mut">Already know what you need? Reach out directly. Or send a project enquiry and include as much detail as you have.</p>
 <div class="contact-methods">
@@ -382,13 +466,16 @@
   <button class="btn ghost x" onclick="document.getElementById('artdlg').close()">Close</button>
 </dialog>
 <script src="assets/js/data.js?v=ind8"></script>
-<script src="assets/js/main.js?v=up2"></script>
+<script src="assets/js/main.js?v=hero6"></script>
 <script src="assets/js/industries-dash.js?v=ind8"></script>
 <script src="assets/js/process-flow.js?v=proc3"></script>
 <script src="assets/js/services-bento.js?v=svc3"></script>
 <script src="assets/js/section-upgrade.js?v=up2"></script>
 <script src="assets/js/scroll-reveal.js?v=sr4"></script>
 <script src="assets/js/effects.js?v=hero3"></script>
+<script src="assets/js/about-hero.js?v=ah1"></script>
+<script src="assets/js/services-hero.js?v=sh1"></script>
+<script src="assets/js/contact-hero.js?v=ch1"></script>
 <script src="assets/js/theme.js?v=svc1"></script>
 </body>
 </html>

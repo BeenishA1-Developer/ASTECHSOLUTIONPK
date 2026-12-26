@@ -998,7 +998,7 @@ document.querySelectorAll('.career-services-hero-visual').forEach(host=>{
   const progress=document.getElementById('homeHeroProgress');
   const video=hero.querySelector('.home-hero-video');
   const reduceMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const delay=3000;
+  const delay=4200;
   let index=0,timer=0,started=0,raf=0,paused=false,touchX=0;
 
   if(video){
@@ -1011,7 +1011,7 @@ document.querySelectorAll('.career-services-hero-visual').forEach(host=>{
   const setProgress=value=>{if(progress)progress.style.width=Math.max(0,Math.min(100,value))+'%'};
   const stopProgress=()=>{cancelAnimationFrame(raf);raf=0};
   const tick=now=>{
-    if(paused||reduceMotion){raf=0;return}
+    if(paused||reduceMotion||document.hidden){raf=0;return}
     setProgress(((now-started)/delay)*100);
     if(now-started<delay)raf=requestAnimationFrame(tick);
   };
@@ -1022,13 +1022,14 @@ document.querySelectorAll('.career-services-hero-visual').forEach(host=>{
     if(!reduceMotion)raf=requestAnimationFrame(tick);
   };
   const go=nextIndex=>{
+    if(!slides.length)return;
     const target=(nextIndex+slides.length)%slides.length;
     if(target===index)return;
     slides[index].classList.remove('is-active');
     slides[index].classList.add('is-leaving');
     slides[index].setAttribute('aria-hidden','true');
     const leaving=slides[index];
-    setTimeout(()=>leaving.classList.remove('is-leaving'),700);
+    setTimeout(()=>leaving.classList.remove('is-leaving'),560);
     index=target;
     slides[index].classList.add('is-active');
     slides[index].setAttribute('aria-hidden','false');
@@ -1041,31 +1042,32 @@ document.querySelectorAll('.career-services-hero-visual').forEach(host=>{
   };
   const play=()=>{
     clearTimeout(timer);
-    if(reduceMotion||paused)return;
+    if(reduceMotion||paused||document.hidden)return;
     timer=setTimeout(()=>{go(index+1);play()},delay);
     startProgress();
   };
   const pause=()=>{paused=true;clearTimeout(timer);stopProgress()};
-  const resume=()=>{paused=false;play()};
+  const resume=()=>{paused=false;play();if(video&&!reduceMotion)video.play().catch(()=>{})};
 
-  const move=dir=>{paused=false;go(index+dir);play()};
+  const move=dir=>{go(index+dir);resume()};
   prev&&prev.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(-1)});
   next&&next.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(1)});
-  dots.forEach(dot=>dot.addEventListener('click',()=>{paused=false;go(+dot.dataset.slide);play()}));
+  dots.forEach(dot=>dot.addEventListener('click',e=>{e.preventDefault();go(+dot.dataset.slide);resume()}));
   hero.addEventListener('keydown',e=>{
-    if(e.key==='ArrowLeft'){e.preventDefault();go(index-1);play()}
-    if(e.key==='ArrowRight'){e.preventDefault();go(index+1);play()}
+    if(e.key==='ArrowLeft'){e.preventDefault();move(-1)}
+    if(e.key==='ArrowRight'){e.preventDefault();move(1)}
   });
   hero.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});
   hero.addEventListener('touchend',e=>{
     const dx=e.changedTouches[0].clientX-touchX;
     if(Math.abs(dx)<40)return;
-    go(index+(dx<0?1:-1));
-    play();
+    move(dx<0?1:-1);
   },{passive:true});
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){pause();if(video)video.pause()}
-    else{if(video&&!reduceMotion)video.play().catch(()=>{});resume()}
+    else resume();
   });
+  addEventListener('pageshow',resume);
+  addEventListener('focus',resume);
   play();
 })();

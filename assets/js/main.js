@@ -23,8 +23,6 @@ H('#mvv',[["◎","Our Mission","Help businesses solve real challenges through us
 /* STATS moved to js/data.js */
 H('#stats',STATS.map(s=>`<div class="card stat"><b data-count="${s[1]}" data-suffix="${s[2]||''}">0${s[2]||''}</b>${s[0]}</div>`).join(''));
 /* Service cards are rendered by services-bento.js */
-const proc=[["Discover","Understand goals"],["Plan","Scope and roadmap"],["Design","UI and experience"],["Develop","Engineer solid code"],["Test","Quality and performance"],["Launch & Support","Go live, stay close"]];
-H('#proc',proc.map((p,i)=>`<div class="st"><i>0${i+1}</i><div><h3>${p[0]}</h3><p class="mut">${p[1]}</p></div></div>`).join(''));
 H('#why',[
   ["◆","Built Around Your Goals","We scope design and engineering around your business and users."],
   ["✦","One Connected Team","Keep interface, development and integration decisions aligned."],
@@ -132,7 +130,7 @@ $('#cb').onclick=()=>tg(!$('#chat').classList.contains('on'));$('#cx').onclick=(
 addEventListener('keydown',e=>{if(e.key==='Escape')tg(false)});
 
 /* ===== v2 additions ===== */
-H('#why2',$('#why').innerHTML);H('#proc2',$('#proc').innerHTML);
+H('#why2',$('#why').innerHTML);
 document.querySelectorAll('#tech .tech,#tech2 .tech').forEach((c,i)=>{
   const heading=c.querySelector('b'),tags=document.createElement('div');
   tags.className='tech-tags';tags.id='tech-tags-'+i;
@@ -176,7 +174,6 @@ document.addEventListener('click',e=>{
 /* SV moved to js/data.js */
 H('#mqi',SV.concat(SV).map(x=>`<span>${x}</span>`).join(''));
 const sectorChips=SECTORS.map((x,i)=>`<span class="chip industry-chip" style="--industry-index:${i}">${x}</span>`).join('')+`<span class="chip industry-count">All ${SECTORS.length}</span>`;
-H('#ind',sectorChips);
 H('#ind2',sectorChips);
 const sectorObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
   if(entry.isIntersecting){
@@ -184,7 +181,7 @@ const sectorObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
     sectorObserver.unobserve(entry.target);
   }
 }),{threshold:.2});
-document.querySelectorAll('#ind,#ind2').forEach(group=>sectorObserver.observe(group));
+document.querySelectorAll('#ind2').forEach(group=>sectorObserver.observe(group));
 const industryScene=document.querySelector('#industry-scene');
 if(industryScene){
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -253,7 +250,7 @@ document.addEventListener('mouseout',e=>{const k=e.target.closest&&e.target.clos
 
 /* ===== v3 additions ===== */
 $('#flogo').src=$('.logo img').src;
-['#tech2','#tech3'].forEach(i=>H(i,$('#tech').innerHTML));H('#ind2',$('#ind').innerHTML);
+['#tech2','#tech3'].forEach(i=>H(i,$('#tech').innerHTML));
 const mk=a=>a.map(f=>`<details class="card"><summary>${f[0]}</summary><p class="mut">${f[1]}</p></details>`).join('');
 const c0=(i,t)=>card(i,t,'').replace(/<p[^>]*><\/p>/g,'');
 H('#faq1',mk([["What services do you offer?","Web, mobile, AI & automation, game development, UI/UX, e-commerce, digital marketing, SEO and custom software."],["How do I start a project?","Use the Contact page or the WhatsApp button, share your idea and our team will reply."],["Can you work with my existing website or app?","Yes, share the details and we will review what can be improved or extended."],["Will my website work on mobile?","Responsive design is part of how we build, so layouts adapt to phones, tablets and desktops."],["Do you build AI chatbots and automation?","Yes. AI & Automation is one of our services, from chatbots to workflow automation."],["Do you handle SEO and marketing too?","Yes, we offer SEO and digital marketing alongside development."],["Do you provide support after launch?","Launch & Support is the last step of our process. Ask us about options for your project."],["Which tools and technologies do you use?","See the full toolkit on this page. We choose the stack that best fits each project."]]));
@@ -271,8 +268,8 @@ H('#tiers',T.map((t,i)=>`<button type="button" class="card tier" data-i="${i}"><
 document.querySelectorAll('.tier').forEach(b=>b.onclick=()=>{$('#b').selectedIndex=+b.dataset.i;$('#cf2').scrollIntoView({behavior:'smooth',block:'center'});$('#n').focus()});
 H('#nxt',["You send details","We review","We reply on WhatsApp","Plan & quote"].map((t,i)=>`<div class="st"><i>0${i+1}</i><div><h3>${t}</h3></div></div>`).join(''));
 /* 3D carousel */
-const cw=innerWidth<600?130:200,cz=Math.round(cw/2/Math.tan(Math.PI/SV.length))+30;$('#car').style.setProperty('--w',cw+'px');
-H('#car',SV.map((x,i)=>`<div style="transform:rotateY(${i*360/SV.length}deg) translateZ(${cz}px)">${x}</div>`).join(''));
+if($('#car')){const cw=innerWidth<600?130:200,cz=Math.round(cw/2/Math.tan(Math.PI/SV.length))+30;$('#car').style.setProperty('--w',cw+'px');
+H('#car',SV.map((x,i)=>`<div style="transform:rotateY(${i*360/SV.length}deg) translateZ(${cz}px)">${x}</div>`).join(''))}
 /* floating orbs on inner heroes */
 document.querySelectorAll('.hero').forEach(h=>{if(!h.querySelector('.stage,#net')&&!h.classList.contains('home-hero'))h.insertAdjacentHTML('beforeend','<i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>')});
 /* ===== v4: footer + luxury 3D ===== */
@@ -319,7 +316,7 @@ document.addEventListener('click',e=>{if(drop&&!drop.contains(e.target))closeDro
 const flipR=id=>{const el=$(id),a=[...el.children].map(c=>[c.querySelector('.ic').textContent,c.querySelector('h3').textContent,c.querySelector('p').textContent]);
 el.innerHTML=a.map(x=>`<div class="fl" tabindex="0"><div class="fi"><div class="fc"><div class="ic">${x[0]}</div><h3>${x[1]}</h3></div><div class="fc bk"><p class="mut">${x[2]}</p><a class="btn pri" href="#contact" style="padding:8px 20px;margin-top:14px">Get a Quote</a></div></div></div>`).join('');
 el.querySelectorAll('.fl').forEach(f=>f.onclick=e=>{if(!e.target.closest('a'))f.classList.toggle('on')})};
-function car(){const n=SV.length,w=innerWidth<600?120:innerWidth<1000?160:200,z=Math.round(w/2/Math.tan(Math.PI/n))+24;$('#car').style.setProperty('--w',w+'px');
+function car(){const el=$('#car');if(!el)return;const n=SV.length,w=innerWidth<600?120:innerWidth<1000?160:200,z=Math.round(w/2/Math.tan(Math.PI/n))+24;el.style.setProperty('--w',w+'px');
 H('#car',SV.map((x,i)=>`<div style="transform:rotateY(${i*360/n}deg) translateZ(${z}px)">${x}</div>`).join(''))}
 car();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(car,200)});
 if(matchMedia('(hover:none)').matches)addEventListener('scroll',()=>{const y=Math.min(scrollY/600,1);document.querySelectorAll('.stage:not(.hero-visual)').forEach(t=>t.style.transform='perspective(1000px) rotateX('+y*14+'deg) rotateY('+y*-12+'deg)')},{passive:true});
@@ -342,7 +339,7 @@ const PROJECT_PREVIEWS={
   "coffee-preview":`<svg viewBox="0 0 400 225" aria-hidden="true"><defs><linearGradient id="coffee-bg" x2="1" y2="1"><stop stop-color="#d8c6ad"/><stop offset="1" stop-color="#b39a7e"/></linearGradient></defs><rect width="400" height="225" fill="#eee7dd"/><rect x="22" y="16" width="356" height="194" rx="12" fill="#2f2823"/><path d="M22 49h356" stroke="#50443b"/><text x="43" y="37" fill="#f3e8d7" font-family="Georgia,serif" font-size="14" letter-spacing="1">CONTRA</text><text x="306" y="37" fill="#cfb997" font-family="Arial,sans-serif" font-size="7" letter-spacing="1">MENU  VISIT</text><text x="43" y="89" fill="#f3e8d7" font-family="Georgia,serif" font-size="22">Make room</text><text x="43" y="114" fill="#f3e8d7" font-family="Georgia,serif" font-size="22">for good coffee.</text><text x="44" y="135" fill="#c6b7a5" font-family="Arial,sans-serif" font-size="8">A little pause. A lot of flavour.</text><rect x="43" y="151" width="95" height="24" rx="12" fill="#c29262"/><text x="60" y="167" fill="#2f2823" font-family="Arial,sans-serif" font-size="7" font-weight="700">DISCOVER MORE</text><circle cx="286" cy="117" r="66" fill="url(#coffee-bg)"/><ellipse cx="286" cy="159" rx="49" ry="10" fill="#80644c" opacity=".55"/><path d="M259 93h52l-5 53q-22 16-43 0z" fill="#f4eee5"/><path d="M311 105q31-7 20 24-5 13-27 12" fill="none" stroke="#f4eee5" stroke-width="8"/><ellipse cx="285" cy="93" rx="26" ry="7" fill="#68472f"/><path d="M279 87c-8-13 9-17 0-28m13 28c-7-13 10-17 1-28" stroke="#fff4e8" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="348" cy="73" r="4" fill="#c29262"/><circle cx="229" cy="160" r="3" fill="#c29262"/></svg>`,
   "app-preview":`<svg viewBox="0 0 400 225" aria-hidden="true"><defs><linearGradient id="app-bg" x2="1" y2="1"><stop stop-color="#f7e3dd"/><stop offset="1" stop-color="#f4d0c4"/></linearGradient></defs><rect width="400" height="225" fill="url(#app-bg)"/><circle cx="80" cy="75" r="34" fill="#f2b34e" opacity=".45"/><circle cx="324" cy="170" r="42" fill="#d77d6e" opacity=".18"/><rect x="143" y="9" width="114" height="207" rx="23" fill="#302c35"/><rect x="149" y="16" width="102" height="193" rx="18" fill="#fffaf5"/><rect x="181" y="22" width="38" height="5" rx="3" fill="#302c35"/><text x="164" y="49" fill="#594750" font-family="Arial,sans-serif" font-size="8" font-weight="700">the happy stone</text><circle cx="200" cy="94" r="31" fill="#f2c65d"/><ellipse cx="190" cy="91" rx="3" ry="4" fill="#594750"/><ellipse cx="210" cy="91" rx="3" ry="4" fill="#594750"/><path d="M192 103q8 8 16 0" fill="none" stroke="#9e655d" stroke-width="2" stroke-linecap="round"/><path d="M178 72q22-22 44 0" fill="#e89577"/><rect x="165" y="139" width="70" height="22" rx="8" fill="#f8e6d3"/><text x="177" y="153" fill="#79545a" font-family="Arial,sans-serif" font-size="7">Daily reminder</text><rect x="165" y="168" width="70" height="22" rx="8" fill="#dce9dc"/><text x="180" y="182" fill="#536c57" font-family="Arial,sans-serif" font-size="7">Your collection</text><circle cx="91" cy="161" r="6" fill="#fffaf5"/><circle cx="306" cy="60" r="5" fill="#fffaf5"/><path d="m88 112 4 9 10 1-8 6 3 10-9-6-8 6 3-10-8-6 10-1z" fill="#fffaf5" opacity=".8"/></svg>`
 };
-const renderDemoCards=limit=>DEMOS.map(([image,title,type,url,action],index)=>`<article class="card pic demo-card" ${index>=limit?'hidden':''}><div class="art" aria-hidden="true">${PROJECT_PREVIEWS[image]}</div><div class="cap"><span class="cat">${type}</span><h3>${title}</h3><a class="btn ghost demo-link" href="${url}" target="_blank" rel="noopener noreferrer">${action}<span aria-hidden="true"> ↗</span></a></div></article>`).join('');
+const renderDemoCards=limit=>DEMOS.map(([image,title,type,url,action],index)=>`<article class="card pic demo-card" ${index>=limit?'hidden':''}><div class="art" aria-hidden="true">${PROJECT_PREVIEWS[image]}</div><div class="cap"><span class="cat">${type}</span><h3>${title}</h3><a class="btn ghost demo-link" href="${url}" target="_blank" rel="noopener noreferrer">${action}<span aria-hidden="true">↗</span></a></div></article>`).join('');
 H('#gal',renderDemoCards(4));
 H('#gal2',renderDemoCards(DEMOS.length));
 const moreProjects=$('#projects-more'),moreProjectsButton=moreProjects.querySelector('button');
@@ -357,7 +354,7 @@ if(DEMOS.length>4){
 }
 const SVD=[["▭","Web Development","Fast, secure, responsive websites tailored to your goals.",["Business & corporate sites","Landing pages & portals","Performance & SEO-ready builds"]],["▯","Mobile App Development","Smooth iOS and Android apps from idea to launch.",["Cross-platform apps","Native-feel interfaces","Store launch guidance"]],["✦","AI & Automation","Practical AI that saves time and effort.",["AI chatbots & assistants","Workflow automation","API integrations"]],["◈","Game Development","Engaging interactive and casual games.",["2D & 3D games","Mobile & web games","Rapid prototyping"]],["▤","UI/UX Design","Clear, elegant interfaces people enjoy using.",["Wireframes & prototypes","Design systems","User-flow thinking"]],["◍","E-Commerce Solutions","Online stores built to convert and scale.",["Store setup & customization","Payment integration","Product & order management"]],["◉","Digital Marketing","Reach and grow the right audience.",["Social media campaigns","Paid advertising","Analytics & reporting"]],["⌕","SEO","Be found by customers who are searching.",["Technical SEO","On-page optimization","Content strategy"]],["⌘","Custom Software","Tailored systems for your operations.",["Business tools & dashboards","Admin panels & CRMs","Scalable architecture"]]];
 /* Detailed service cards are rendered by services-bento.js */
-H('#proc3',$('#proc').innerHTML);H('#why3',$('#why').innerHTML);H('#tech4',$('#tech').innerHTML);
+H('#why3',$('#why').innerHTML);H('#tech4',$('#tech').innerHTML);
 H('#tiers2',T.map((t,i)=>`<button type="button" class="card tier" data-i="${i}"><b>${t[0]}</b><h3 style="margin:8px 0">${t[2]}</h3><p class="mut">${t[1]}</p></button>`).join(''));
 document.querySelectorAll('#tiers2 .tier').forEach(b=>b.onclick=()=>{$('#b').selectedIndex=+b.dataset.i;location.hash='#contact'});
 H('#faq6',mk([["Can I combine several services?","Yes. Many projects combine design, development and marketing. We will propose the right mix."],["Do you build for both iOS and Android?","Yes, mobile app development covers both platforms."],["Can you improve my existing website?","Share the details and we will review what can be upgraded."],["Do you provide SEO after the website is built?","Yes, SEO is offered as a service on its own or together with development."],["How do I get a quote?","Use the Contact page, choose a budget range and send the form on WhatsApp or email."]]));
@@ -1001,7 +998,7 @@ document.querySelectorAll('.career-services-hero-visual').forEach(host=>{
   const progress=document.getElementById('homeHeroProgress');
   const video=hero.querySelector('.home-hero-video');
   const reduceMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const delay=6500;
+  const delay=3000;
   let index=0,timer=0,started=0,raf=0,paused=false,touchX=0;
 
   if(video){
@@ -1051,13 +1048,10 @@ document.querySelectorAll('.career-services-hero-visual').forEach(host=>{
   const pause=()=>{paused=true;clearTimeout(timer);stopProgress()};
   const resume=()=>{paused=false;play()};
 
-  prev&&prev.addEventListener('click',()=>{go(index-1);play()});
-  next&&next.addEventListener('click',()=>{go(index+1);play()});
-  dots.forEach(dot=>dot.addEventListener('click',()=>{go(+dot.dataset.slide);play()}));
-  hero.addEventListener('mouseenter',pause);
-  hero.addEventListener('mouseleave',resume);
-  hero.addEventListener('focusin',pause);
-  hero.addEventListener('focusout',e=>{if(!hero.contains(e.relatedTarget))resume()});
+  const move=dir=>{paused=false;go(index+dir);play()};
+  prev&&prev.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(-1)});
+  next&&next.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();move(1)});
+  dots.forEach(dot=>dot.addEventListener('click',()=>{paused=false;go(+dot.dataset.slide);play()}));
   hero.addEventListener('keydown',e=>{
     if(e.key==='ArrowLeft'){e.preventDefault();go(index-1);play()}
     if(e.key==='ArrowRight'){e.preventDefault();go(index+1);play()}

@@ -1,0 +1,50 @@
+/* Site-wide scroll reveals: short travel, staggered, easy on the eyes. */
+
+html.scroll-ready .view.on .rv,
+html.scroll-ready .view.on .rv.in{
+  opacity:1;transform:none;transition:none;
+}
+
+html.scroll-ready .sr-item{
+  opacity:0;
+  transform:translate3d(0,26px,0);
+  filter:blur(5px);
+  transition:
+    opacity .65s cubic-bezier(.22,.8,.24,1),
+    transform .65s cubic-bezier(.22,.8,.24,1),
+    filter .65s cubic-bezier(.22,.8,.24,1);
+  transition-delay:var(--sr-delay,0ms);
+  will-change:opacity,transform,filter;
+}
+html.scroll-ready .sr-item.sr-left{transform:translate3d(-28px,10px,0)}
+html.scroll-ready .sr-item.sr-right{transform:translate3d(28px,10px,0)}
+html.scroll-ready .sr-item.sr-scale{transform:translate3d(0,18px,0) scale(.97)}
+@media(max-width:760px){
+  html.scroll-ready .sr-item{
+    transform:translate3d(0,18px,0);
+    filter:blur(3px);
+  }
+  html.scroll-ready .sr-item.sr-left{transform:translate3d(-16px,8px,0)}
+  html.scroll-ready .sr-item.sr-right{transform:translate3d(16px,8px,0)}
+}
+
+html.scroll-ready .sr-item.is-in,
+html.scroll-ready .sr-item.sr-up.is-in,
+html.scroll-ready .sr-item.sr-left.is-in,
+html.scroll-ready .sr-item.sr-right.is-in,
+html.scroll-ready .sr-item.sr-scale.is-in{
+  opacity:1;
+  transform:none;
+  filter:none;
+  will-change:auto;
+}
+
+@media(prefers-reduced-motion:reduce){
+  html.scroll-ready .sr-item,
+  html.scroll-ready .sr-item.sr-left,
+  html.scroll-ready .sr-item.sr-right,
+  html.scroll-ready .sr-item.sr-scale,
+  html.scroll-ready .sr-item.is-in{
+    opacity:1;transform:none;filter:none;transition:none;will-change:auto;
+  }
+}

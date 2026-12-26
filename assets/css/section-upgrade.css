@@ -1,0 +1,212 @@
+/* Why Choose Us, Tools & Technologies, and services heading polish. */
+
+.why-card.why-pro{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;flex-direction:column;align-items:flex-start;
+  min-height:228px;padding:24px 22px 22px;border-radius:24px;
+  border:1px solid rgba(37,99,235,.12);
+  background:
+    radial-gradient(circle at 100% 0,rgba(124,58,237,.1),transparent 36%),
+    linear-gradient(180deg,#fff,#f7f9ff);
+  box-shadow:0 14px 32px rgba(16,28,61,.07);
+  transform:none;
+}
+.why-card.why-pro::before,
+.why-card.why-pro::after{display:none!important}
+.why-pro-top{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:18px}
+.why-pro .ic{
+  display:grid;place-items:center;width:52px;height:52px;margin:0;border-radius:16px;
+  background:linear-gradient(180deg,#2563eb,#4f46e5);color:#fff;
+  box-shadow:0 10px 20px rgba(37,99,235,.22);
+}
+.why-pro .ic svg{width:26px;height:26px}
+.why-pro-num{
+  font:700 .78rem Inter,sans-serif;letter-spacing:.12em;color:#7c3aed;
+}
+.why-pro h3{margin:0;color:#101c3d;font-size:1.08rem;line-height:1.3}
+.why-pro p{margin:10px 0 0;color:#5d6f96;font-size:.94rem;line-height:1.6}
+.why-pro-foot{
+  margin-top:auto;padding-top:16px;color:#7c8aab;
+  font:600 .72rem Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;
+}
+html[data-theme="dark"] .why-card.why-pro{
+  border-color:rgba(151,168,255,.2);
+  background:
+    radial-gradient(circle at 100% 0,rgba(124,58,237,.18),transparent 36%),
+    linear-gradient(180deg,#15264c,#0e1d41);
+  box-shadow:0 16px 34px rgba(0,0,0,.24);
+}
+html[data-theme="dark"] .why-pro h3{color:#f4f7ff}
+html[data-theme="dark"] .why-pro p{color:#bac7e5}
+html[data-theme="dark"] .why-pro-num{color:#c4b5fd}
+html[data-theme="dark"] .why-pro-foot{color:#93a4c7}
+#why .why-card.why-pro,
+#why2 .why-card.why-pro,
+#why3 .why-card.why-pro{
+  min-height:228px;padding:24px 22px 22px;border-radius:24px;
+  border:1px solid rgba(37,99,235,.12);
+  background:
+    radial-gradient(circle at 100% 0,rgba(124,58,237,.1),transparent 36%),
+    linear-gradient(180deg,#fff,#f7f9ff);
+  box-shadow:0 14px 32px rgba(16,28,61,.07);
+}
+#why .why-card.why-pro::before,
+#why2 .why-card.why-pro::before,
+#why3 .why-card.why-pro::before{display:none!important}
+#why .why-card.why-pro .ic,
+#why2 .why-card.why-pro .ic,
+#why3 .why-card.why-pro .ic{
+  width:52px;height:52px;margin:0;border-radius:16px;
+  background:linear-gradient(180deg,#2563eb,#4f46e5);
+}
+html[data-theme="dark"] #why .why-card.why-pro,
+html[data-theme="dark"] #why2 .why-card.why-pro,
+html[data-theme="dark"] #why3 .why-card.why-pro{
+  border-color:rgba(151,168,255,.2);
+  background:
+    radial-gradient(circle at 100% 0,rgba(124,58,237,.18),transparent 36%),
+    linear-gradient(180deg,#15264c,#0e1d41);
+  box-shadow:0 16px 34px rgba(0,0,0,.24);
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .why-card.why-pro{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+  .why-card.why-pro:hover,
+  #why2 .why-card.why-pro:hover{
+    transform:translateY(-7px);
+    border-color:rgba(124,58,237,.34);
+    box-shadow:0 22px 40px rgba(37,99,235,.14);
+  }
+  .why-card.why-pro:hover .ic,
+  #why2 .why-card.why-pro:hover .ic{transform:translateY(-2px) rotate(0) scale(1)}
+}
+
+/* Original tech cards: category title + tags, visually refined. */
+.card.tech,
+html[data-theme="light"] .card.tech{
+  position:relative;overflow:hidden;
+  padding:22px 20px 20px;border-radius:22px;
+  border:1px solid rgba(37,99,235,.12);
+  background:linear-gradient(180deg,#fff,#f7f9ff);
+  box-shadow:0 12px 28px rgba(16,28,61,.07);
+  transform:none;
+}
+.card.tech::before,
+.card.tech::after{display:none!important}
+.card.tech .tech-toggle,
+.card.tech b{
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;margin:0 0 14px;padding:0 0 12px;
+  border:0;border-bottom:1px solid #e6edf8;background:transparent;
+  color:#101c3d;font:600 1.02rem Sora,sans-serif;text-align:left;
+}
+.card.tech .tag,
+html[data-theme="light"] .card.tech .tag{
+  margin:0;padding:7px 12px;border:1px solid #e0eaff;border-radius:999px;
+  background:#f4f7ff;color:#24365e;font:500 .82rem Inter,sans-serif;
+  box-shadow:none;
+}
+html[data-theme="dark"] .card.tech{
+  border-color:rgba(151,168,255,.2);
+  background:linear-gradient(180deg,#15264c,#0e1d41);
+  box-shadow:0 14px 30px rgba(0,0,0,.22);
+}
+html[data-theme="dark"] .card.tech .tech-toggle,
+html[data-theme="dark"] .card.tech b{color:#f4f7ff;border-bottom-color:#24365f}
+html[data-theme="dark"] .card.tech .tag{
+  background:#1a2d55;border-color:#2c4270;color:#d7e2f8;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .card.tech{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+  .card.tech:hover{
+    transform:translateY(-6px);
+    border-color:rgba(124,58,237,.28);
+    box-shadow:0 18px 34px rgba(37,99,235,.12);
+  }
+  .card.tech .tag{transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease}
+  .card.tech .tag:hover{
+    transform:translateY(-2px);
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+    border-color:transparent;color:#fff;box-shadow:none;
+  }
+}
+
+/* Project cards: same structure, cleaner VIP finish. */
+.demo-card,
+html[data-theme="light"] .demo-card,
+.light .demo-card{
+  border-radius:24px;overflow:hidden;
+  border:1px solid rgba(37,99,235,.1);
+  background:#fff;
+  box-shadow:0 14px 32px rgba(16,28,61,.08);
+  transform:none;
+}
+.demo-card .art{
+  position:relative;background:#f4efe7;
+}
+.demo-card .art::after{
+  content:"";position:absolute;inset:auto 0 0;height:42%;
+  background:linear-gradient(180deg,transparent,rgba(16,28,61,.08));
+  pointer-events:none;
+}
+.demo-card .cap{padding:16px 18px 18px}
+.demo-card .cat{
+  color:#7c3aed;font:700 .68rem Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;
+}
+.demo-card .cap h3{margin:6px 0 14px;color:#101c3d;font-size:1.12rem}
+.demo-card .demo-link{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 16px;border-radius:999px;
+  border:1px solid #d5e0f2;background:#fff;color:#101c3d;
+  box-shadow:none;font-weight:600;
+}
+.demo-card .demo-link span{transition:transform .2s ease}
+html[data-theme="dark"] .demo-card{
+  background:#12203d;border-color:#24365f;
+  box-shadow:0 16px 34px rgba(0,0,0,.24);
+}
+html[data-theme="dark"] .demo-card .cap h3{color:#f4f7ff}
+html[data-theme="dark"] .demo-card .demo-link{
+  background:#1a2d55;border-color:#2c4270;color:#eef3ff;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .demo-card{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+  .demo-card .art svg{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .demo-card:hover{
+    transform:translateY(-7px);
+    border-color:rgba(124,58,237,.28);
+    box-shadow:0 22px 40px rgba(37,99,235,.14);
+  }
+  .demo-card:hover .art svg{transform:scale(1.04)}
+  .demo-card:hover .demo-link{
+    border-color:transparent;color:#fff;
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+  }
+  .demo-card:hover .demo-link span{transform:translate(2px,-2px)}
+}
+@media(max-width:760px){
+  .why-card.why-pro{min-height:0}
+  .demo-card .demo-link{width:100%;justify-content:center}
+}
+@media(max-width:560px){
+  #tech.g4,#tech2.g4,#tech3.g4,#tech4.g4{grid-template-columns:1fr}
+}
+
+.svc-orbit .svc-orbit-head.sh{
+  display:block;max-width:680px;margin:0 0 44px;text-align:left;
+}
+.svc-orbit .svc-orbit-head.sh h2{
+  max-width:none;margin:0;
+  font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;letter-spacing:0;
+}
+.svc-orbit .svc-orbit-head.sh .mut,
+.svc-orbit .svc-orbit-head.sh p{margin-top:12px}
+html[data-theme="light"] .svc-orbit .svc-orbit-head.sh h2{
+  background-image:linear-gradient(92deg,#1e3a8a 5%,#2563eb 48%,#7c3aed 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-fill-color:transparent;filter:none;
+}
+html[data-theme="dark"] .svc-orbit .svc-orbit-head.sh h2{
+  background:linear-gradient(180deg,#fff 35%,#aec5fa);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-fill-color:transparent;
+}

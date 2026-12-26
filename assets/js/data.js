@@ -15,7 +15,24 @@ const TECH={Frontend:["HTML5","CSS3","JavaScript","TypeScript","React","Next.js"
 const CATS=["Web Development","AI & Automation","Mobile Apps","UI/UX","E-Commerce","Digital Marketing","SEO","Game Development"];
 
 const INDS=["Healthcare","Real Estate","Education","Restaurants","E-Commerce","Startups","Small Businesses"];
-const SECTORS=["Retail","Real Estate","Healthcare","Pharmacy","Education","Logistics","E-Commerce","Hospitality","Finance","Manufacturing","Legal & Professional","Fitness","Construction","Travel & Tourism","Salon & Beauty"];
+const INDUSTRIES=[
+  {n:"Healthcare",g:"Health",d:"Clinic websites, appointment booking, and patient-friendly portals.",f:"Portals · Booking · Trust"},
+  {n:"Real Estate",g:"Property",d:"Listing sites with filters, maps, and agent enquiry tools.",f:"Listings · Maps · Leads"},
+  {n:"Education",g:"Education",d:"School websites, admissions pages, and parent communication.",f:"Admissions · Notices · Portals"},
+  {n:"Restaurants",g:"Hospitality",d:"Menus, reservations, and local discovery for nearby guests.",f:"Menus · Booking · Local SEO"},
+  {n:"E-Commerce",g:"Commerce",d:"Online stores built for browsing, checkout, and repeat orders.",f:"Stores · Payments · Growth"},
+  {n:"Retail",g:"Commerce",d:"Product catalogues, store locators, and campaign landing pages.",f:"Catalogues · Offers · SEO"},
+  {n:"Logistics",g:"Operations",d:"Tracking pages, quote forms, and operations dashboards.",f:"Tracking · Quotes · Ops"},
+  {n:"Hospitality",g:"Hospitality",d:"Guest journeys from discovery to booking and stay details.",f:"Booking · Guides · CRM"},
+  {n:"Finance",g:"Finance",d:"Trust-first websites, calculators, and secure enquiry forms.",f:"Trust · Forms · Content"},
+  {n:"Manufacturing",g:"Operations",d:"Capability sites, product specs, and B2B enquiry systems.",f:"Specs · B2B · Catalogues"},
+  {n:"Legal & Professional",g:"Professional",d:"Practice-area pages, credentials, and confidential enquiries.",f:"Practice · Trust · Contact"},
+  {n:"Fitness",g:"Lifestyle",d:"Class schedules, memberships, and trainer profiles.",f:"Schedules · Membership · Apps"},
+  {n:"Construction",g:"Property",d:"Project galleries, service areas, and quote request flows.",f:"Projects · Quotes · Proof"},
+  {n:"Travel & Tourism",g:"Hospitality",d:"Tour packages, itineraries, and enquiry-ready destination pages.",f:"Packages · Maps · Enquiries"},
+  {n:"Salon & Beauty",g:"Lifestyle",d:"Service menus, stylist profiles, and appointment booking.",f:"Booking · Gallery · Offers"}
+];
+const SECTORS=INDUSTRIES.map(x=>x.n);
 
 const ARTICLES=[ /* {t,c,i,d,body,tips} – short editorial reads for the article dialog */
 {t:"How AI Automation Saves Small Teams Hours",c:"AI & Automation",i:"Small Businesses",d:"Where automation delivers the quickest wins.",body:"Small teams can save time by automating repetitive admin work: sorting enquiries, sending appointment reminders, or moving data between tools. Start with one task that follows clear rules, then check that the automation is accurate before expanding it.",tips:["Choose a frequent, predictable task first.","Keep a human review step for important customer decisions."]},

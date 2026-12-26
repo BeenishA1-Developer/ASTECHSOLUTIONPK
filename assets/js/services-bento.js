@@ -208,7 +208,7 @@
     const detail = host.dataset.detail === 'true';
     const copy = copyFor(host);
     const uid = 'sb' + hostIndex;
-    host.innerHTML = `<div class="svc-reveal svc-orbit-head"><span class="svc-orbit-tag">${copy.tag}</span><h2><span>${copy.title[0]}</span><span class="is-muted">${copy.title[1]}</span></h2><p class="svc-orbit-lead">${copy.lead}</p></div><div class="svc-bento">${SERVICES.map((service) => card(service, uid, detail)).join('')}</div>`;
+    host.innerHTML = `<div class="svc-reveal svc-orbit-head sh"><p class="eyebrow">${copy.tag}</p><h2>${copy.title[0]} ${copy.title[1]}</h2><p class="mut">${copy.lead}</p></div><div class="svc-bento">${SERVICES.map((service) => card(service, uid, detail)).join('')}</div>`;
     bindCharts(host);
     if (reduceMotion || !('IntersectionObserver' in window)) host.classList.add('is-in');
     else {

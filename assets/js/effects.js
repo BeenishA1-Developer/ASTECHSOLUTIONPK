@@ -71,9 +71,12 @@ if(matchMedia('(hover:hover)').matches)(function sw(t){requestAnimationFrame(sw)
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=s=>document.querySelector(s);
 /* auto-rotating cube */
 const F=[['web','Web Experiences'],['mob','Mobile Apps'],['ai','AI & Automation'],['shop','E-Commerce Growth']],cx=$('#cbx');
+if(cx){
 cx.innerHTML=F.map(f=>'<figure>'+PIC[f[0]]+'<figcaption>'+f[1]+'</figcaption></figure>').join('');
-let ci=0,cp=false;const cw=$('#cbw');cw.onmouseenter=()=>cp=true;cw.onmouseleave=()=>cp=false;
+let ci=0,cp=false;const cw=$('#cbw');
+if(cw){cw.onmouseenter=()=>cp=true;cw.onmouseleave=()=>cp=false}
 if(!rm)setInterval(()=>{if(cp||document.hidden)return;ci++;cx.style.transform='rotateX(-8deg) rotateY('+(-ci*90)+'deg)'},3200);
+}
 /* tag sphere */
 const w=$('#sphw'),T=[...new Set(Object.values(TECH).flat())].filter((_,i)=>i%3==0).slice(0,42),N=T.length;
 const P=T.map((t,i)=>{const k=(i+.5)/N,p=Math.acos(1-2*k),th=Math.PI*(1+Math.sqrt(5))*(i+.5);return[Math.cos(th)*Math.sin(p),Math.sin(th)*Math.sin(p),Math.cos(p)]});
